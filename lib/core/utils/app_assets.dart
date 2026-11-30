@@ -1,15 +1,17 @@
 class AppAssets {
   static const String brandingDarkImage = 'assets/images/app_branding_dark.png';
-  static const String brandingLightImage = 'assets/images/app_branding_light.png';
+  static const String brandingLightImage =
+      'assets/images/app_branding_light.png';
   static const String logoDarkImage = 'assets/images/app_logo_dark.png';
   static const String logoLightImage = 'assets/images/app_logo_light.png';
-  static const String changeSettingDarkImage = 'assets/images/change-setting_dark.png';
-  static const String changeSettingLightImage = 'assets/images/change-setting_light.png';
+  static const String changeSettingDarkImage =
+      'assets/images/change-setting_dark.png';
+  static const String changeSettingLightImage =
+      'assets/images/change-setting_light.png';
   static const String googleLogoImage = 'assets/images/google_logo.png';
   static const String setupDarkImage = 'assets/images/setup_image_dark.png';
   static const String setuplightImage = 'assets/images/setup_image_light.png';
   static const String splashDarkImage = 'assets/images/splash_dark.png';
   static const String splashLightImage = 'assets/images/splash_light.png';
-  
-
+  static const String logoRouteImage = 'assets/images/logo_route_image.png';
 }
