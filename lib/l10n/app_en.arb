@@ -1,5 +1,13 @@
 {
   "language": "Language",
   "english":"English",
-  "arabic":"Arabic"
+  "arabic":"Arabic",
+  "theme":"Theme",
+  "dark":"Dark",
+  "light":"Light",
+  "dark_mode":"Dark Mode",
+  "logout":"Logout",
+  "home":"Home",
+  "favorite":"Favorite",
+  "profile":"Profile"
 }

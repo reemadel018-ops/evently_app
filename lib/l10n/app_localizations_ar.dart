@@ -17,4 +17,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get arabic => 'العربية';
+
+  @override
+  String get theme => 'النمط';
+
+  @override
+  String get dark => 'ليلي';
+
+  @override
+  String get light => 'نهاري';
+
+  @override
+  String get dark_mode => 'الوضع الليلي';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get home => 'الصفحة الرئيسية';
+
+  @override
+  String get favorite => 'المفضلة';
+
+  @override
+  String get profile => 'الملف الشخصي';
 }
