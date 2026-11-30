@@ -1,9 +1,22 @@
 import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/app_theme.dart';
+import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/providers/app_language_provider.dart';
+import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/ui/screens/home/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(EventlyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => AppLanguageProvider()),
+        ChangeNotifierProvider(create: (context) => AppThemeProvider()),
+      ],
+      child: EventlyApp(),
+    ),
+  );
 }
 
 class EventlyApp extends StatelessWidget {
@@ -12,16 +25,23 @@ class EventlyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    var languageProvider = Provider.of<AppLanguageProvider>(context);
+    var themeProvider = Provider.of<AppThemeProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       initialRoute: AppRoutes.homeRouteName,
-      routes: {
-        // AppRoutes.homeRouteName: (context) =>  HomeScreen(),
-      },
+      routes: {AppRoutes.homeRouteName: (context) => HomeScreen()},
+
+      locale: Locale(languageProvider.appLanguage),
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
-      
-      );
+      themeMode: themeProvider.appTheme,
+    );
   }
 }

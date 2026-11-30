@@ -8,6 +8,19 @@ class AppTheme {
     primaryColor: AppColors.mainLightColor,
     dividerColor: AppColors.strokeWhiteColor,
     highlightColor: AppColors.whiteColor,
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: AppColors.whiteColor,
+      selectedItemColor: AppColors.mainLightColor,
+      unselectedItemColor: AppColors.lightGreyColor,
+      selectedLabelStyle: AppStyles.regular14MainLightColor,
+      unselectedLabelStyle: AppStyles.regular14Grey 
+    ),
+     floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: AppColors.mainLightColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(40)
+      )
+    ),
     textTheme: TextTheme(
       headlineLarge: AppStyles.semi20Black,
       headlineMedium: AppStyles.medium16Black,
@@ -29,6 +42,19 @@ class AppTheme {
     primaryColor: AppColors.mainDarkColor,
     dividerColor: AppColors.mainLightColor,
     highlightColor: AppColors.darkInputColor,
+     bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: AppColors.darkBgColor,
+      selectedItemColor: AppColors.mainDarkColor,
+      unselectedItemColor: AppColors.lightGreyColor,
+       selectedLabelStyle: AppStyles.regular14MainDarkColor,
+      unselectedLabelStyle: AppStyles.regular14Grey 
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: AppColors.mainDarkColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(40)
+      )
+    ),
     textTheme: TextTheme(
       headlineLarge: AppStyles.semi20White,
       headlineMedium: AppStyles.medium16White,
