@@ -18,13 +18,13 @@ class RegisterScreen extends StatelessWidget {
   var emailController = TextEditingController();
   var passwordController = TextEditingController();
   var rePasswordController = TextEditingController();
+  var formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     var height = context.height;
     var width = context.width;
     var themeProvider = Provider.of<AppThemeProvider>(context);
-    var formKey = GlobalKey<FormState>();
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -58,6 +58,10 @@ class RegisterScreen extends StatelessWidget {
                     controller: nameController,
                     validator: (text) {
                       //todo: validation
+                      if (text == null || text.trim().isEmpty) {
+                        return AppLocalizations.of(context)!.please_enter_name;
+                      }
+                      return null;
                     },
                   ),
 
@@ -75,6 +79,18 @@ class RegisterScreen extends StatelessWidget {
                     controller: emailController,
                     validator: (text) {
                       //todo: validation
+                      if (text == null || text.trim().isEmpty) {
+                        return AppLocalizations.of(context)!.please_enter_email;
+                      }
+                      final bool emailValid = RegExp(
+                        r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                      ).hasMatch(text);
+
+                      if (!emailValid) {
+                        return AppLocalizations.of(context)!
+                            .please_enter_valid_email;
+                      }
+                      return null;
                     },
                   ),
                   CustomTextField(
@@ -98,6 +114,15 @@ class RegisterScreen extends StatelessWidget {
                     controller: passwordController,
                     validator: (text) {
                       //todo: validation
+                      if (text == null || text.trim().isEmpty) {
+                        return AppLocalizations.of(context)!
+                            .please_enter_password;
+                      }
+                      if (text.length < 6) {
+                        return AppLocalizations.of(context)!
+                            .password_validation;
+                      }
+                      return null;
                     },
                   ),
                   CustomTextField(
@@ -121,6 +146,15 @@ class RegisterScreen extends StatelessWidget {
                     controller: rePasswordController,
                     validator: (text) {
                       //todo: validation
+                      if (text == null || text.trim().isEmpty) {
+                        return AppLocalizations.of(context)!
+                            .please_enter_rePassword;
+                      }
+                      if (text != passwordController.text) {
+                        return AppLocalizations.of(context)!
+                            .re_password_validation;
+                      }
+                      return null;
                     },
                   ),
 
@@ -128,6 +162,7 @@ class RegisterScreen extends StatelessWidget {
                   CustomElevatedButton(
                     onPressed: () {
                       //todo: signUp
+                      register();
                     },
                     verticalPadding: height * 0.01,
                     child: Text(
@@ -152,7 +187,7 @@ class RegisterScreen extends StatelessWidget {
                               ?.copyWith(
                                 decoration: TextDecoration.underline,
                                 decorationColor: Theme.of(context).primaryColor,
-                                decorationThickness: 2
+                                decorationThickness: 2,
                               ),
                         ),
                       ),
@@ -209,5 +244,11 @@ class RegisterScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void register() {
+    if(formKey.currentState?.validate()==true){
+      //todo: register
+    }
   }
 }

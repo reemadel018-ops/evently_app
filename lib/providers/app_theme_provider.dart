@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppThemeProvider extends ChangeNotifier {
-  ThemeMode appTheme = ThemeMode.dark;
+  ThemeMode appTheme = ThemeMode.light;
 
   void changeTheme(ThemeMode newTheme) {
     if (appTheme == newTheme) {
