@@ -8,7 +8,7 @@ class AppAssets {
       'assets/images/change-setting_dark.png';
   static const String changeSettingLightImage =
       'assets/images/change-setting_light.png';
-  static const String googleLogoImage = 'assets/images/google_logo.png';
+  static const String googleLogoImage = 'assets/images/google.png';
   static const String setupDarkImage = 'assets/images/setup_image_dark.png';
   static const String setuplightImage = 'assets/images/setup_image_light.png';
   static const String splashDarkImage = 'assets/images/splash_dark.png';

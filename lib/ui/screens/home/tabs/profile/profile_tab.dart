@@ -2,7 +2,7 @@ import 'package:evently_app/core/utils/app_assets.dart';
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/size_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
-import 'package:evently_app/providers/app_language_provider.dart';
+// import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/ui/screens/home/tabs/profile/language/language_bottom_sheet.dart';
 import 'package:evently_app/ui/screens/home/tabs/profile/theme/theme_bottom_sheet.dart';
@@ -22,7 +22,7 @@ class _ProfileTabState extends State<ProfileTab> {
   Widget build(BuildContext context) {
     var height = context.height;
     var width = context.width;
-    var languageProvider = Provider.of<AppLanguageProvider>(context);
+    // var languageProvider = Provider.of<AppLanguageProvider>(context);
     var themeProvider = Provider.of<AppThemeProvider>(context);
 
     return Padding(

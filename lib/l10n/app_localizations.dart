@@ -197,7 +197,7 @@ abstract class AppLocalizations {
   /// No description provided for @sign_up.
   ///
   /// In en, this message translates to:
-  /// **'Sign Up'**
+  /// **'Signup'**
   String get sign_up;
 
   /// No description provided for @login_with_google.

@@ -58,7 +58,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Login';
 
   @override
-  String get sign_up => 'Sign Up';
+  String get sign_up => 'Signup';
 
   @override
   String get login_with_google => 'Login With Google';

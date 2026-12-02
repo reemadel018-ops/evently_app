@@ -1,10 +1,213 @@
+import 'package:evently_app/core/utils/app_assets.dart';
+import 'package:evently_app/core/utils/app_colors.dart';
+import 'package:evently_app/core/utils/app_routes.dart';
+import 'package:evently_app/core/utils/app_styles.dart';
+import 'package:evently_app/core/utils/app_theme.dart';
+import 'package:evently_app/core/utils/size_utils.dart';
+import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/ui/common/widgets/custom_elevated_button.dart';
+import 'package:evently_app/ui/common/widgets/custom_text_field.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class RegisterScreen extends StatelessWidget {
-  const RegisterScreen({super.key});
+  RegisterScreen({super.key});
+  var nameController = TextEditingController();
+  var emailController = TextEditingController();
+  var passwordController = TextEditingController();
+  var rePasswordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    var height = context.height;
+    var width = context.width;
+    var themeProvider = Provider.of<AppThemeProvider>(context);
+    var formKey = GlobalKey<FormState>();
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+            child: Form(
+              key: formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: height * 0.01,
+                children: [
+                  Image.asset(
+                    themeProvider.isDarkMode()
+                        ? AppAssets.eventlyDark
+                        : AppAssets.eventlyLight,
+                  ),
+                  Text(
+                    AppLocalizations.of(context)!.create_your_account,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  CustomTextField(
+                    filled: true,
+                    filledColor: Theme.of(context).highlightColor,
+                    hintText: AppLocalizations.of(context)!.please_enter_name,
+                    hintStyle: Theme.of(context).textTheme.bodyLarge,
+                    prefixIcon: Icon(
+                      Icons.person_2_outlined,
+                      color: AppColors.lightGreyColor,
+                      size: 25,
+                    ),
+                    controller: nameController,
+                    validator: (text) {
+                      //todo: validation
+                    },
+                  ),
+
+                  CustomTextField(
+                    filled: true,
+                    filledColor: Theme.of(context).highlightColor,
+                    hintText: AppLocalizations.of(context)!.please_enter_email,
+                    hintStyle: Theme.of(context).textTheme.bodyLarge,
+                    prefixIcon: Icon(
+                      Icons.email_outlined,
+                      color: AppColors.lightGreyColor,
+                      size: 25,
+                    ),
+                    keyboardType: TextInputType.emailAddress,
+                    controller: emailController,
+                    validator: (text) {
+                      //todo: validation
+                    },
+                  ),
+                  CustomTextField(
+                    filled: true,
+                    filledColor: Theme.of(context).highlightColor,
+                    hintText: AppLocalizations.of(context)!
+                        .please_enter_password,
+                    hintStyle: Theme.of(context).textTheme.bodyLarge,
+                    prefixIcon: Icon(
+                      Icons.lock_outline_rounded,
+                      color: AppColors.lightGreyColor,
+                      size: 25,
+                    ),
+                    suffixIcon: Icon(
+                      Icons.visibility_off_outlined,
+                      color: AppColors.lightGreyColor,
+                      size: 25,
+                    ),
+                    keyboardType: TextInputType.visiblePassword,
+                    obscureText: true,
+                    controller: passwordController,
+                    validator: (text) {
+                      //todo: validation
+                    },
+                  ),
+                  CustomTextField(
+                    filled: true,
+                    filledColor: Theme.of(context).highlightColor,
+                    hintText: AppLocalizations.of(context)!
+                        .please_enter_rePassword,
+                    hintStyle: Theme.of(context).textTheme.bodyLarge,
+                    prefixIcon: Icon(
+                      Icons.lock_outline_rounded,
+                      color: AppColors.lightGreyColor,
+                      size: 25,
+                    ),
+                    suffixIcon: Icon(
+                      Icons.visibility_off_outlined,
+                      color: AppColors.lightGreyColor,
+                      size: 25,
+                    ),
+                    keyboardType: TextInputType.visiblePassword,
+                    obscureText: true,
+                    controller: rePasswordController,
+                    validator: (text) {
+                      //todo: validation
+                    },
+                  ),
+
+                  SizedBox(height: height * 0.02),
+                  CustomElevatedButton(
+                    onPressed: () {
+                      //todo: signUp
+                    },
+                    verticalPadding: height * 0.01,
+                    child: Text(
+                      AppLocalizations.of(context)!.sign_up,
+                      style: AppStyles.medium18White,
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppLocalizations.of(context)!.already_have_account,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          AppLocalizations.of(context)!.login,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(
+                                decoration: TextDecoration.underline,
+                                decorationColor: Theme.of(context).primaryColor,
+                                decorationThickness: 2
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Divider(
+                          thickness: 2,
+                          color: Theme.of(context).dividerColor,
+                          indent: width * 0.02,
+                          endIndent: width * 0.04,
+                        ),
+                      ),
+                      Text(
+                        AppLocalizations.of(context)!.or,
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
+                      Expanded(
+                        child: Divider(
+                          thickness: 2,
+                          color: Theme.of(context).dividerColor,
+                          indent: width * 0.04,
+                          endIndent: width * 0.02,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: height * 0.01),
+                  CustomElevatedButton(
+                    onPressed: () {
+                      //todo:signup with google
+                    },
+                    backgroundColor: Theme.of(context).highlightColor,
+                    borderColor: Theme.of(context).dividerColor,
+                    verticalPadding: height * 0.02,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: width * 0.04,
+                      children: [
+                        Image.asset(AppAssets.googleLogoImage),
+                        Text(
+                          AppLocalizations.of(context)!.sign_up_with_google,
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
