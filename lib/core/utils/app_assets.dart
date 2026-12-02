@@ -16,4 +16,15 @@ class AppAssets {
   static const String logoRouteImage = 'assets/images/logo_route_image.png';
   static const String eventlyLight = 'assets/images/evently_light.png';
   static const String eventlyDark = 'assets/images/evently_dark.png';
+  static const String birthdayDarkImage = 'assets/images/birthday_dark.png';
+  static const String birthdayLightImage = 'assets/images/birthday_light.png';
+  static const String bookClubDarkImage = 'assets/images/book_club_dark.png';
+  static const String bookClubLightImage = 'assets/images/book_club_light.png';
+
+  static const String exhibitionDarkImage = 'assets/images/exhibition_dark.png';
+  static const String exhibitionlightImage =
+      'assets/images/exhibition_light.png';
+
+  static const String meetingDarkImage = 'assets/images/meeting_dark.png';
+  static const String meetingLightImage = 'assets/images/meeting_light.png';
 }

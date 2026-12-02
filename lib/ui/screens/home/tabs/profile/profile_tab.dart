@@ -27,7 +27,6 @@ class _ProfileTabState extends State<ProfileTab> {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: width * 0.04,
         vertical: height * 0.04,
       ),
       child: Column(

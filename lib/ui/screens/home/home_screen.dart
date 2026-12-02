@@ -1,4 +1,5 @@
 import 'package:evently_app/core/utils/app_colors.dart';
+import 'package:evently_app/core/utils/size_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/ui/screens/home/tabs/favorite/favorite_tab.dart';
 import 'package:evently_app/ui/screens/home/tabs/home/home_tab.dart';
@@ -20,6 +21,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var width=context.width;
+    var height=context.height;
+
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
@@ -52,7 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body:SafeArea(child: tabsList[selectedIndex]),
+      body:SafeArea(child: Padding(
+        padding: EdgeInsets.symmetric(horizontal:width*0.04,
+        vertical: height*0.02 ),
+        child: tabsList[selectedIndex],
+      )),
 
       floatingActionButton: FloatingActionButton(
         onPressed: (){
