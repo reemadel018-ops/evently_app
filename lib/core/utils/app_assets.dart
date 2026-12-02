@@ -14,4 +14,6 @@ class AppAssets {
   static const String splashDarkImage = 'assets/images/splash_dark.png';
   static const String splashLightImage = 'assets/images/splash_light.png';
   static const String logoRouteImage = 'assets/images/logo_route_image.png';
+  static const String eventlyLight = 'assets/images/evently_light.png';
+  static const String eventlyDark = 'assets/images/evently_dark.png';
 }
