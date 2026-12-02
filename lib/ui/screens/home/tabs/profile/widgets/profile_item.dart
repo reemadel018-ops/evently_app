@@ -1,4 +1,4 @@
-import 'package:evently_app/core/utils/size_utils.dart';
+// import 'package:evently_app/core/utils/size_utils.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,8 +9,8 @@ class ProfileItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var height = context.height;
-    var width = context.widget;
+    // var height = context.height;
+    // var width = context.widget;
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),

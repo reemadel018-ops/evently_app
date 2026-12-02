@@ -17,13 +17,13 @@ class LoginScreen extends StatelessWidget {
 
   var emailController = TextEditingController();
   var passwordController = TextEditingController();
+  var formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     var height = context.height;
     var width = context.width;
     var themeProvider = Provider.of<AppThemeProvider>(context);
-    var formKey = GlobalKey<FormState>();
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -58,6 +58,17 @@ class LoginScreen extends StatelessWidget {
                     controller: emailController,
                     validator: (text) {
                       //todo: validation
+                      if (text == null || text.trim().isEmpty) {
+                        return AppLocalizations.of(context)!.please_enter_email;
+                      }
+                      final bool emailValid = RegExp(
+                        r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                      ).hasMatch(text);
+
+                      if (!emailValid) {
+                        return AppLocalizations.of(context)!.please_enter_valid_email;
+                      }
+                      return null;
                     },
                   ),
                   CustomTextField(
@@ -81,6 +92,13 @@ class LoginScreen extends StatelessWidget {
                     controller: passwordController,
                     validator: (text) {
                       //todo: validation
+                      if (text == null || text.trim().isEmpty) {
+                        return AppLocalizations.of(context)!.please_enter_password;
+                      }
+                      if (text.length < 6) {
+                        return AppLocalizations.of(context)!.password_validation;
+                      }
+                      return null;
                     },
                   ),
                   Row(
@@ -105,6 +123,7 @@ class LoginScreen extends StatelessWidget {
                   CustomElevatedButton(
                     onPressed: () {
                       //todo: login
+                      login();
                     },
                     verticalPadding: height * 0.01,
                     child: Text(
@@ -189,5 +208,12 @@ class LoginScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void login() {
+    if(formKey.currentState?.validate()==true){
+
+
+    }
   }
 }
