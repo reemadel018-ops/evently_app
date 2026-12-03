@@ -33,7 +33,6 @@
   "exhibition": "Exhibition",
   "welcome_back": "Welcome Back ✨",
   "all": "All",
-  "logout": "Logout",
   "add_event": "Add Event",
   "event_title": "Event Title",
   "event_description": "Event Description",
@@ -52,5 +51,17 @@
   "please_enter_rePassword": "Confirm your Password",
   "please_enter_valid_email": "Please enter valid Email",
   "password_validation": "Password should be at least 6 chars.",
-  "re_password_validation": "Re-Password doesn't match Password"
+  "re_password_validation": "Re-Password doesn't match Password",
+    "personalize_your_experience": "Personalize Your Experience",
+  "personalize_description": "Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style.",
+  "lets_start": "Let's start",
+  "skip": "Skip",
+  "next": "Next",
+  "get_started": "Get started",
+  "onboarding_title_1": "Find Events That Inspire You",
+  "onboarding_description_1": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
+  "onboarding_title_2": "Effortless Event Planning",
+  "onboarding_description_2": "Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we've got you covered. Plan with ease and focus on what matters, creating an unforgettable experience for you and your guests.",
+  "onboarding_title_3": "Connect with Friends & Share Moments",
+  "onboarding_description_3": "Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories."
 }

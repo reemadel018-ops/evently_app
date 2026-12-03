@@ -168,4 +168,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get re_password_validation => 'كلمة المرور غير متطابقة';
+
+  @override
+  String get personalize_your_experience => 'خصّص تجربتك';
+
+  @override
+  String get personalize_description =>
+      'اختر النمط واللغة المفضلين لديك لتبدأ بتجربة مريحة ومخصصة تناسب أسلوبك.';
+
+  @override
+  String get lets_start => 'هيا نبدأ';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get get_started => 'ابدأ الآن';
+
+  @override
+  String get onboarding_title_1 => 'اكتشف أحداثًا تلهمك';
+
+  @override
+  String get onboarding_description_1 =>
+      'انطلق في عالم من الأحداث المصممة لتناسب اهتماماتك الفريدة. سواء كنت تحب الموسيقى الحية أو ورش الفن أو التواصل المهني أو اكتشاف تجارب جديدة، لدينا ما يناسب الجميع. ستساعدك توصياتنا المنتقاة على الاستكشاف والتواصل والاستفادة من كل فرصة حولك.';
+
+  @override
+  String get onboarding_title_2 => 'تخطيط الأحداث بسهولة';
+
+  @override
+  String get onboarding_description_2 =>
+      'تخلّص من عناء تنظيم الأحداث مع أدوات التخطيط المتكاملة لدينا. من إعداد الدعوات وإدارة الردود إلى جدولة التذكيرات وتنسيق التفاصيل، نحن نوفر لك كل ما تحتاجه. خطّط بسهولة وركّز على ما يهم، وهو صنع تجربة لا تُنسى لك ولضيوفك.';
+
+  @override
+  String get onboarding_title_3 => 'تواصل مع أصدقائك وشارك اللحظات';
+
+  @override
+  String get onboarding_description_3 =>
+      'اجعل كل حدث لا يُنسى بمشاركة التجربة مع الآخرين. تتيح لك منصتنا دعوة الأصدقاء وإبقاء الجميع على اطلاع والاحتفال باللحظات معًا. التقط الحماس وشاركه مع شبكتك لتعيش أبرز اللحظات من جديد وتحتفظ بالذكريات.';
 }

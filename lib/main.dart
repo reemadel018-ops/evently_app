@@ -6,6 +6,8 @@ import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/ui/screens/auth/login/login_screen.dart';
 import 'package:evently_app/ui/screens/auth/register/register_screen.dart';
 import 'package:evently_app/ui/screens/home/home_screen.dart';
+import 'package:evently_app/ui/screens/onboarding/onboarding_screen.dart';
+import 'package:evently_app/ui/screens/onboarding/personalize_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -31,14 +33,14 @@ class EventlyApp extends StatelessWidget {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.homeRouteName,
+      initialRoute: AppRoutes.personalizeRouteName,
       routes: {
+        AppRoutes.personalizeRouteName: (context) => PersonalizeScreen(),
+        AppRoutes.onboardingRouteName: (context) => OnboardingScreen(),
         AppRoutes.homeRouteName: (context) => HomeScreen(),
         AppRoutes.loginRouteName: (context) => LoginScreen(),
-        AppRoutes.registerRouteName: (context) => RegisterScreen()
-
-
-        },
+        AppRoutes.registerRouteName: (context) => RegisterScreen(),
+      },
 
       locale: Locale(languageProvider.appLanguage),
       localizationsDelegates: [
