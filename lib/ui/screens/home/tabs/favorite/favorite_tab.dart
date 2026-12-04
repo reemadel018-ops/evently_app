@@ -11,7 +11,6 @@ class FavoriteTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var height = context.height;
-    var width = context.widget;
     return Column(
       spacing: height * 0.02,
       children: [
