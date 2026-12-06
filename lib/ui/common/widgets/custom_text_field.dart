@@ -24,6 +24,7 @@ class CustomTextField extends StatelessWidget {
   final OnValidator validator;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final int? maxLines;
 
   const CustomTextField({
     super.key,
@@ -43,13 +44,15 @@ class CustomTextField extends StatelessWidget {
     this.obscuringCharacter,
     this.validator,
     this.prefixIcon,
-    this.suffixIcon
+    this.suffixIcon,
+    this.maxLines
     
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      maxLines: maxLines??1,
       style: style,
       decoration: InputDecoration(
         enabledBorder: _builtDecorationItem(
@@ -70,6 +73,7 @@ class CustomTextField extends StatelessWidget {
         labelStyle: labelStyle,
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
+        
       ),
       controller: controller,
       onChanged: onChanged,

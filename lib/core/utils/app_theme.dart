@@ -21,6 +21,11 @@ class AppTheme {
         borderRadius: BorderRadius.circular(40)
       )
     ),
+    appBarTheme: AppBarThemeData(
+      backgroundColor: AppColors.lightBgColor,
+      centerTitle: true
+    ),
+
     textTheme: TextTheme(
       headlineLarge: AppStyles.semi20Black,
       headlineMedium: AppStyles.medium16Black,
@@ -55,6 +60,11 @@ class AppTheme {
         borderRadius: BorderRadius.circular(40)
       )
     ),
+    appBarTheme: AppBarThemeData(
+      backgroundColor: AppColors.darkBgColor,
+      centerTitle: true
+    ),
+
     textTheme: TextTheme(
       headlineLarge: AppStyles.semi20White,
       headlineMedium: AppStyles.medium16White,

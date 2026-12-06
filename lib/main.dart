@@ -3,6 +3,7 @@ import 'package:evently_app/core/utils/app_theme.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/ui/screens/add_event/add_event_screen.dart';
 import 'package:evently_app/ui/screens/auth/login/login_screen.dart';
 import 'package:evently_app/ui/screens/auth/register/register_screen.dart';
 import 'package:evently_app/ui/screens/home/home_screen.dart';
@@ -40,6 +41,8 @@ class EventlyApp extends StatelessWidget {
         AppRoutes.homeRouteName: (context) => HomeScreen(),
         AppRoutes.loginRouteName: (context) => LoginScreen(),
         AppRoutes.registerRouteName: (context) => RegisterScreen(),
+        AppRoutes.addEventRouteName: (context) => AddEventScreen(),
+
       },
 
       locale: Locale(languageProvider.appLanguage),
