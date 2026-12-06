@@ -17,7 +17,7 @@ class AppAssets {
 
   static const String eventlyLight = 'assets/images/evently_light.png';
   static const String eventlyDark = 'assets/images/evently_dark.png';
-  
+
   static const String birthdayDarkImage = 'assets/images/birthday_dark.png';
   static const String birthdayLightImage = 'assets/images/birthday_light.png';
 
@@ -31,7 +31,9 @@ class AppAssets {
   static const String meetingDarkImage = 'assets/images/meeting_dark.png';
   static const String meetingLightImage = 'assets/images/meeting_light.png';
 
-  
+  static const String sportDarkImage = 'assets/images/sport_dark.png';
+  static const String sportLightImage = 'assets/images/sport_light.png';
+
   static const String onboardingEventsLightImage =
       'assets/images/onboarding_events_light.png';
   static const String onboardingEventsDarkImage =

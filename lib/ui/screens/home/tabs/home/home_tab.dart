@@ -4,6 +4,7 @@ import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/ui/screens/home/tabs/home/widget/event_list_section.dart';
+import 'package:evently_app/ui/screens/home/tabs/home/widget/events_section.dart';
 import 'package:evently_app/ui/screens/home/tabs/home/widget/header_section.dart';
 import 'package:evently_app/ui/screens/home/tabs/widget/event_item.dart';
 import 'package:evently_app/ui/screens/onboarding/widgets/two_option_switch.dart';
@@ -30,68 +31,67 @@ class _HomeTabState extends State<HomeTab> {
 
     return Column(
       spacing: height * 0.02,
-       children: [
-        HeaderSection(),
-        EventListSection()
-        ]);
+      children: [
+        HeaderSection(), 
+        EventsSection(), 
+        EventListSection()],
+    );
   }
 
-//   Widget _builtHeaderSection() {
-//     return Row(
-//       children: [
-//         Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Text(
-//               AppLocalizations.of(context)!.welcome_back,
-//               style: Theme.of(context).textTheme.bodyLarge,
-//             ),
-//             Text(
-//               'Route Academy',
-//               style: Theme.of(context).textTheme.titleMedium,
-//             ),
-//           ],
-//         ),
-//         Spacer(),
-//         Icon(
-//           themeProvider.isDarkMode()
-//               ? Icons.dark_mode_outlined
-//               : Icons.wb_sunny_outlined,
-//           color: Theme.of(context).primaryColor,
-//           size: 30,
-//         ),
-//         Container(
-//           padding: EdgeInsets.symmetric(
-//             vertical: context.height * 0.007,
-//             horizontal: context.width * 0.02,
-//           ),
-//           margin: EdgeInsetsDirectional.only(start: context.width * 0.02),
-//           decoration: BoxDecoration(
-//             borderRadius: BorderRadius.circular(8),
-//             color: Theme.of(context).primaryColor,
-//           ),
-//           child: Text(
-//             languageProvider.appLanguage.toUpperCase(),
-//             style: AppStyles.semi14White,
-//           ),
-//         ),
-//       ],
-//     );
-//   }
+  //   Widget _builtHeaderSection() {
+  //     return Row(
+  //       children: [
+  //         Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             Text(
+  //               AppLocalizations.of(context)!.welcome_back,
+  //               style: Theme.of(context).textTheme.bodyLarge,
+  //             ),
+  //             Text(
+  //               'Route Academy',
+  //               style: Theme.of(context).textTheme.titleMedium,
+  //             ),
+  //           ],
+  //         ),
+  //         Spacer(),
+  //         Icon(
+  //           themeProvider.isDarkMode()
+  //               ? Icons.dark_mode_outlined
+  //               : Icons.wb_sunny_outlined,
+  //           color: Theme.of(context).primaryColor,
+  //           size: 30,
+  //         ),
+  //         Container(
+  //           padding: EdgeInsets.symmetric(
+  //             vertical: context.height * 0.007,
+  //             horizontal: context.width * 0.02,
+  //           ),
+  //           margin: EdgeInsetsDirectional.only(start: context.width * 0.02),
+  //           decoration: BoxDecoration(
+  //             borderRadius: BorderRadius.circular(8),
+  //             color: Theme.of(context).primaryColor,
+  //           ),
+  //           child: Text(
+  //             languageProvider.appLanguage.toUpperCase(),
+  //             style: AppStyles.semi14White,
+  //           ),
+  //         ),
+  //       ],
+  //     );
+  //   }
 
-//   Widget _builtEventListSection() {
-//     return Expanded(
-//       child: ListView.separated(
-//         itemBuilder: (context, index) {
-//           return EventItem();
-//         },
-//         separatorBuilder: (context, index) {
-//           return SizedBox(height: context.height * 0.02);
-//         },
-//         itemCount: 20,
-//       ),
-//     );
-//   }
-
-
+  //   Widget _builtEventListSection() {
+  //     return Expanded(
+  //       child: ListView.separated(
+  //         itemBuilder: (context, index) {
+  //           return EventItem();
+  //         },
+  //         separatorBuilder: (context, index) {
+  //           return SizedBox(height: context.height * 0.02);
+  //         },
+  //         itemCount: 20,
+  //       ),
+  //     );
+  //   }
 }
