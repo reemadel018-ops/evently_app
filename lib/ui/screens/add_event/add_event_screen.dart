@@ -10,6 +10,7 @@ import 'package:evently_app/ui/common/widgets/custom_text_field.dart';
 import 'package:evently_app/ui/screens/add_event/widget/custom_date_time_widget.dart';
 import 'package:evently_app/ui/screens/home/tabs/widget/category_item.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -25,7 +26,13 @@ class _AddEventScreenState extends State<AddEventScreen> {
 
   int selectedIndex = 0;
   DateTime? selectedDate;
+  String formatDate = '';
   late AppLanguageProvider languageProvider;
+  TimeOfDay? selectedTime;
+  String formatTime = '';
+  String title = '';
+  String description = '';
+  var formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -76,101 +83,130 @@ class _AddEventScreenState extends State<AddEventScreen> {
             horizontal: width * 0.02,
             vertical: height * 0.02,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: height * 0.01,
-            children: [
-              Container(
-                height: height * 0.25,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                    width: 2,
-                    color: Theme.of(context).dividerColor,
-                  ),
-                  image: DecorationImage(
-                    fit: BoxFit.fill,
-                    image: AssetImage(
-                      categoriesList[selectedIndex].getCategoryImage(
-                        themeProvider.isDarkMode(),
+          child: Form(
+            key: formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: height * 0.01,
+              children: [
+                Container(
+                  height: height * 0.25,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                      width: 2,
+                      color: Theme.of(context).dividerColor,
+                    ),
+                    image: DecorationImage(
+                      fit: BoxFit.fill,
+                      image: AssetImage(
+                        categoriesList[selectedIndex].getCategoryImage(
+                          themeProvider.isDarkMode(),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(
-                height: height * 0.06,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return InkWell(
-                      onTap: () {
-                        selectedIndex = index;
-                        setState(() {});
-                      },
-                      child: CategoryItem(
-                        isSelected: selectedIndex == index,
-                        category: categoriesList[index],
-                      ),
-                    );
-                  },
-                  separatorBuilder: (context, index) {
-                    return SizedBox(width: width * 0.02);
-                  },
-                  itemCount: categoriesList.length,
+                SizedBox(
+                  height: height * 0.06,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, index) {
+                      return InkWell(
+                        onTap: () {
+                          selectedIndex = index;
+                          setState(() {});
+                        },
+                        child: CategoryItem(
+                          isSelected: selectedIndex == index,
+                          category: categoriesList[index],
+                        ),
+                      );
+                    },
+                    separatorBuilder: (context, index) {
+                      return SizedBox(width: width * 0.02);
+                    },
+                    itemCount: categoriesList.length,
+                  ),
                 ),
-              ),
 
-              Text(
-                local.title,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              CustomTextField(
-                hintText: local.event_title,
-                hintStyle: Theme.of(context).textTheme.bodyLarge,
-              ),
-
-              Text(
-                local.description,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              CustomTextField(
-                hintText: local.event_description,
-                hintStyle: Theme.of(context).textTheme.bodyLarge,
-                maxLines: 6,
-              ),
-
-              CustomDateTimeWidget(
-                icon: Icons.date_range_outlined,
-                eventDateOrTime: local.event_date,
-                chooseDateOrTime: selectedDate == null
-                    ? local.choose_date
-                    : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
-                onPressed: chooseDate,
-              ),
-
-              CustomDateTimeWidget(
-                icon: Icons.timer_outlined,
-                eventDateOrTime: local.event_time,
-                chooseDateOrTime: local.choose_time,
-                onPressed: chooseTime,
-              ),
-
-              CustomElevatedButton(
-                onPressed: addEvent,
-                child: Text(
-                  local.add_event,
-                  style: AppStyles.medium20WhiteDarkColor,
+                Text(
+                  local.title,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
-              ),
-            ],
+                CustomTextField(
+                  hintText: local.event_title,
+                  hintStyle: Theme.of(context).textTheme.bodyLarge,
+                  onChanged: (text) {
+                    title = text;
+                  },
+                  validator: (text) {
+                    if (text == null || text.trim().isEmpty) {
+                      return local.please_enter_title;
+                    }
+                    return null;
+                  },
+                ),
+
+                Text(
+                  local.description,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                CustomTextField(
+                  hintText: local.event_description,
+                  hintStyle: Theme.of(context).textTheme.bodyLarge,
+                  maxLines: 6,
+                  onChanged: (text) {
+                    description = text;
+                  },
+                  validator: (text) {
+                    if (text == null || text.trim().isEmpty) {
+                      return local.please_enter_description;
+                    }
+                    return null;
+                  },
+                ),
+
+                CustomDateTimeWidget(
+                  icon: Icons.date_range_outlined,
+                  eventDateOrTime: local.event_date,
+                  chooseDateOrTime: selectedDate == null
+                      ? local.choose_date
+                      : formatDate,
+                  onPressed: chooseDate,
+                ),
+
+                CustomDateTimeWidget(
+                  icon: Icons.timer_outlined,
+                  eventDateOrTime: local.event_time,
+                  chooseDateOrTime: selectedTime == null
+                      ? local.choose_time
+                      : formatTime,
+                  onPressed: chooseTime,
+                ),
+
+                CustomElevatedButton(
+                  verticalPadding: height * 0.01,
+                  onPressed: addEvent,
+                  child: Text(
+                    local.add_event,
+                    style: AppStyles.medium20WhiteDarkColor,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  void addEvent() {}
+  void addEvent() {
+    if (formKey.currentState?.validate() == true) {
+      //todo: add data event to database
+    }
+  }
+
   void chooseDate() async {
     var chooseDate = await showDatePicker(
       context: context,
@@ -182,8 +218,22 @@ class _AddEventScreenState extends State<AddEventScreen> {
     if (chooseDate != null) {
       selectedDate = chooseDate;
     }
+    formatDate = DateFormat(
+      'dd/MM/yyyy',
+      languageProvider.appLanguage,
+    ).format(selectedDate!);
     setState(() {});
   }
 
-  void chooseTime() {}
+  void chooseTime() async {
+    var chooseTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+    if (chooseTime != null) {
+      selectedTime = chooseTime;
+    }
+    formatTime = selectedTime!.format(context);
+    setState(() {});
+  }
 }
