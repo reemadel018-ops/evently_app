@@ -8,16 +8,28 @@ import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/ui/common/widgets/custom_elevated_button.dart';
 import 'package:evently_app/ui/common/widgets/custom_text_field.dart';
+import 'package:evently_app/ui/common/widgets/dialog_utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class RegisterScreen extends StatelessWidget {
+class RegisterScreen extends StatefulWidget {
   RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
   var nameController = TextEditingController();
+
   var emailController = TextEditingController();
+
   var passwordController = TextEditingController();
+
   var rePasswordController = TextEditingController();
+
   var formKey = GlobalKey<FormState>();
 
   @override
@@ -246,9 +258,73 @@ class RegisterScreen extends StatelessWidget {
     );
   }
 
-  void register() {
-    if(formKey.currentState?.validate()==true){
+  void register() async {
+    if (formKey.currentState?.validate() == true) {
       //todo: register
+      try {
+        //todo: show loading
+        DialogUtils.showLoading(context: context, loadingMessage: 'Waiting...');
+
+        final credential = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(
+              email: emailController.text,
+              password: passwordController.text,
+            );
+        //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo: show message
+        DialogUtils.showMessage(
+          context: context,
+          message: 'Register successfully',
+          title: 'Success',
+          posActionName: 'Ok',
+          onPosAction: () {
+            Navigator.of(context).pushNamed(AppRoutes.homeRouteName);
+          },
+        );
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'weak-password') {
+          //todo: hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo: show message
+          DialogUtils.showMessage(
+            context: context,
+            message: 'The password provided is too weak.',
+            title: 'Error',
+            posActionName: 'Ok',
+          );
+        } else if (e.code == 'email-already-in-use') {
+          //todo: hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo: show message
+          DialogUtils.showMessage(
+            context: context,
+            message: 'The account already exists for that email.',
+            title: 'Error',
+            posActionName: 'Ok',
+          );
+        } else if (e.code == 'network-request-failed') {
+          //todo: hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo: show message
+          DialogUtils.showMessage(
+            context: context,
+            message: 'No Internet connection.',
+            title: 'Error',
+            posActionName: 'Ok',
+          );
+        }
+      } catch (e) {
+        //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo: show message
+        DialogUtils.showMessage(
+          context: context,
+          message: e.toString(),
+          title: 'Error',
+          posActionName: 'Ok',
+        );
+      }
     }
   }
 }

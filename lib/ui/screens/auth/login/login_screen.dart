@@ -8,15 +8,24 @@ import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/ui/common/widgets/custom_elevated_button.dart';
 import 'package:evently_app/ui/common/widgets/custom_text_field.dart';
+import 'package:evently_app/ui/common/widgets/dialog_utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   var emailController = TextEditingController();
+
   var passwordController = TextEditingController();
+
   var formKey = GlobalKey<FormState>();
 
   @override
@@ -66,7 +75,8 @@ class LoginScreen extends StatelessWidget {
                       ).hasMatch(text);
 
                       if (!emailValid) {
-                        return AppLocalizations.of(context)!.please_enter_valid_email;
+                        return AppLocalizations.of(context)!
+                            .please_enter_valid_email;
                       }
                       return null;
                     },
@@ -93,10 +103,12 @@ class LoginScreen extends StatelessWidget {
                     validator: (text) {
                       //todo: validation
                       if (text == null || text.trim().isEmpty) {
-                        return AppLocalizations.of(context)!.please_enter_password;
+                        return AppLocalizations.of(context)!
+                            .please_enter_password;
                       }
                       if (text.length < 6) {
-                        return AppLocalizations.of(context)!.password_validation;
+                        return AppLocalizations.of(context)!
+                            .password_validation;
                       }
                       return null;
                     },
@@ -210,10 +222,56 @@ class LoginScreen extends StatelessWidget {
     );
   }
 
-  void login() {
-    if(formKey.currentState?.validate()==true){
+  void login() async {
+    if (formKey.currentState?.validate() == true) {
+      //todo: login
+      try {
+        //todo: show loading
+        DialogUtils.showLoading(context: context, loadingMessage: 'Loading...');
+        final credential = await FirebaseAuth.instance
+            .signInWithEmailAndPassword(
+              email: emailController.text,
+              password: passwordController.text,
+            );
+        //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo: show message
+        DialogUtils.showMessage(context: context, message: 'Login successfully',
+        title: 'Success',
+        posActionName: 'Ok',
+        onPosAction: () {
+          Navigator.of(context).pushNamed(AppRoutes.homeRouteName);
+        },);
+        
 
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'invalid-credential') {
+          //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+          //todo: show message
+        DialogUtils.showMessage(context: context, message: 'The email or password is incorrect.',
+        title: 'Error',
+        posActionName: 'Ok',);
 
+        
+        } else if (e.code == 'network-request-failed') {
+           //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo: show message
+        DialogUtils.showMessage(context: context, message: 'No Internet connection.',
+        title: 'Error',
+        posActionName: 'Ok',);
+        
+        }
+      } catch (e) {
+         //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo: show message
+        DialogUtils.showMessage(context: context, message: e.toString(),
+        title: 'Error',
+        posActionName: 'Ok',);
+        
+      }
     }
   }
 }
