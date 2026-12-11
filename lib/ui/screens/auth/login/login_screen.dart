@@ -4,8 +4,11 @@ import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/app_styles.dart';
 import 'package:evently_app/core/utils/app_theme.dart';
 import 'package:evently_app/core/utils/size_utils.dart';
+import 'package:evently_app/firebase_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/models/my_user.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/ui/common/widgets/custom_elevated_button.dart';
 import 'package:evently_app/ui/common/widgets/custom_text_field.dart';
 import 'package:evently_app/ui/common/widgets/dialog_utils.dart';
@@ -233,44 +236,65 @@ class _LoginScreenState extends State<LoginScreen> {
               email: emailController.text,
               password: passwordController.text,
             );
+
+        var user = await FirebaseUtils.getUserFromFireStore(
+          credential.user?.uid ?? '',
+        );
+        if (user == null) {
+          return;
+        }
+        
+        //todo: save user in provider
+        UserProvider userProvider = Provider.of<UserProvider>(
+          context,
+          listen: false,
+        );
+        userProvider.updateUser(user);
+        
         //todo: hide loading
         DialogUtils.hideLoading(context: context);
         //todo: show message
-        DialogUtils.showMessage(context: context, message: 'Login successfully',
-        title: 'Success',
-        posActionName: 'Ok',
-        onPosAction: () {
-          Navigator.of(context).pushNamed(AppRoutes.homeRouteName);
-        },);
-        
-
+        DialogUtils.showMessage(
+          context: context,
+          message: 'Login successfully',
+          title: 'Success',
+          posActionName: 'Ok',
+          onPosAction: () {
+            Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
+          },
+        );
       } on FirebaseAuthException catch (e) {
         if (e.code == 'invalid-credential') {
           //todo: hide loading
-        DialogUtils.hideLoading(context: context);
+          DialogUtils.hideLoading(context: context);
           //todo: show message
-        DialogUtils.showMessage(context: context, message: 'The email or password is incorrect.',
-        title: 'Error',
-        posActionName: 'Ok',);
-
-        
+          DialogUtils.showMessage(
+            context: context,
+            message: 'The email or password is incorrect.',
+            title: 'Error',
+            posActionName: 'Ok',
+          );
         } else if (e.code == 'network-request-failed') {
-           //todo: hide loading
-        DialogUtils.hideLoading(context: context);
-        //todo: show message
-        DialogUtils.showMessage(context: context, message: 'No Internet connection.',
-        title: 'Error',
-        posActionName: 'Ok',);
-        
+          //todo: hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo: show message
+          DialogUtils.showMessage(
+            context: context,
+            message: 'No Internet connection.',
+            title: 'Error',
+            posActionName: 'Ok',
+          );
         }
       } catch (e) {
-         //todo: hide loading
+        //todo: hide loading
         DialogUtils.hideLoading(context: context);
         //todo: show message
-        DialogUtils.showMessage(context: context, message: e.toString(),
-        title: 'Error',
-        posActionName: 'Ok',);
-        
+        DialogUtils.showMessage(
+          context: context,
+          message: e.toString(),
+          title: 'Error',
+          posActionName: 'Ok',
+        );
       }
     }
   }

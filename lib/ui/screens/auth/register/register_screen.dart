@@ -4,8 +4,11 @@ import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/app_styles.dart';
 import 'package:evently_app/core/utils/app_theme.dart';
 import 'package:evently_app/core/utils/size_utils.dart';
+import 'package:evently_app/firebase_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/models/my_user.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/ui/common/widgets/custom_elevated_button.dart';
 import 'package:evently_app/ui/common/widgets/custom_text_field.dart';
 import 'package:evently_app/ui/common/widgets/dialog_utils.dart';
@@ -270,6 +273,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
               email: emailController.text,
               password: passwordController.text,
             );
+        MyUser myUser = MyUser(
+          id: credential.user?.uid ?? '',
+          name: nameController.text,
+          email: emailController.text,
+        );
+
+        //todo: save user in provider
+        UserProvider userProvider = Provider.of<UserProvider>(
+          context,
+          listen: false,
+        );
+        userProvider.updateUser(myUser);
+
+        await FirebaseUtils.addUserInFireStore(myUser);
         //todo: hide loading
         DialogUtils.hideLoading(context: context);
         //todo: show message
@@ -279,7 +296,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           title: 'Success',
           posActionName: 'Ok',
           onPosAction: () {
-            Navigator.of(context).pushNamed(AppRoutes.homeRouteName);
+            Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
           },
         );
       } on FirebaseAuthException catch (e) {

@@ -4,12 +4,14 @@ import 'package:evently_app/firebase_options.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/ui/screens/add_event/add_event_screen.dart';
 import 'package:evently_app/ui/screens/auth/login/login_screen.dart';
 import 'package:evently_app/ui/screens/auth/register/register_screen.dart';
 import 'package:evently_app/ui/screens/home/home_screen.dart';
 import 'package:evently_app/ui/screens/onboarding/onboarding_screen.dart';
 import 'package:evently_app/ui/screens/onboarding/personalize_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +26,8 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (context) => AppLanguageProvider()),
         ChangeNotifierProvider(create: (context) => AppThemeProvider()),
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+
       ],
       child: EventlyApp(),
     ),

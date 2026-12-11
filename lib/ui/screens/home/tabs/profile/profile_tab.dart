@@ -1,12 +1,15 @@
 import 'package:evently_app/core/utils/app_assets.dart';
 import 'package:evently_app/core/utils/app_colors.dart';
+import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/size_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 // import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/ui/screens/home/tabs/profile/language/language_bottom_sheet.dart';
 import 'package:evently_app/ui/screens/home/tabs/profile/theme/theme_bottom_sheet.dart';
 import 'package:evently_app/ui/screens/home/tabs/profile/widgets/profile_item.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -24,11 +27,10 @@ class _ProfileTabState extends State<ProfileTab> {
     var width = context.width;
     // var languageProvider = Provider.of<AppLanguageProvider>(context);
     var themeProvider = Provider.of<AppThemeProvider>(context);
+    var userProvider = Provider.of<UserProvider>(context);
 
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: height * 0.04,
-      ),
+      padding: EdgeInsets.symmetric(vertical: height * 0.04),
       child: Column(
         spacing: height * 0.02,
         children: [
@@ -37,12 +39,15 @@ class _ProfileTabState extends State<ProfileTab> {
             backgroundImage: AssetImage(AppAssets.logoRouteImage),
           ),
           Text(
-            'Route Academy',
+            userProvider.currentUser!.name,
             style: Theme.of(context).textTheme.headlineLarge,
           ),
-          Text('route@gmail.com', style: Theme.of(context).textTheme.bodyLarge),
-          SizedBox(height: height*0.01,),
-          
+          Text(
+            userProvider.currentUser!.email,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          SizedBox(height: height * 0.01),
+
           ProfileItem(
             text: AppLocalizations.of(context)!.dark_mode,
             item: Switch(
@@ -85,6 +90,10 @@ class _ProfileTabState extends State<ProfileTab> {
             item: IconButton(
               onPressed: () {
                 //todo: logout
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  AppRoutes.loginRouteName,
+                  (route) => false,
+                );
               },
               icon: Icon(Icons.logout, size: 25, color: AppColors.redColor),
             ),
