@@ -1,22 +1,59 @@
+import 'dart:async';
+
 import 'package:evently_app/core/utils/size_utils.dart';
+import 'package:evently_app/firebase_utils.dart';
+import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/models/event.dart';
 import 'package:evently_app/ui/screens/home/tabs/widget/event_item.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EventListSection extends StatelessWidget {
-  const EventListSection({super.key});
+   EventListSection({super.key});
 
+  List<Event> events = [];
+
+  // @override
   @override
   Widget build(BuildContext context) {
+    var height = context.height;
     return Expanded(
-      child: ListView.separated(
-        itemBuilder: (context, index) {
-          return EventItem();
+      child: StreamBuilder(
+        stream: getEventsStream(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(child: CircularProgressIndicator());
+          } else if (snapshot.hasError) {
+            return Center(child: Text(snapshot.error.toString()));
+          } else {
+            var eventsList = snapshot.data ?? [];
+            if (eventsList.isEmpty) {
+              return Center(
+                child: Text(AppLocalizations.of(context)!.no_events_found),
+              );
+            }
+            return ListView.separated(
+              itemBuilder: (context, index) {
+                return EventItem(event: eventsList[index]);
+              },
+              separatorBuilder: (context, index) {
+                return SizedBox(height: height * 0.02);
+              },
+              itemCount: eventsList.length,
+            );
+          }
         },
-        separatorBuilder: (context, index) {
-          return SizedBox(height: context.height * 0.02);
-        },
-        itemCount: 20,
       ),
     );
+  }
+
+ 
+  Stream<List<Event>> getEventsStream() {
+    var collection = FirebaseUtils.getEventCollection();
+    var stream = collection.snapshots();
+
+    return stream.map((event) {
+      return event.docs.map((e) => e.data()).toList();
+    });
   }
 }

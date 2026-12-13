@@ -1,12 +1,16 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/app_styles.dart';
 import 'package:evently_app/core/utils/size_utils.dart';
+import 'package:evently_app/firebase_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/models/category.dart';
+import 'package:evently_app/models/event.dart';
 import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/ui/common/widgets/custom_elevated_button.dart';
 import 'package:evently_app/ui/common/widgets/custom_text_field.dart';
+import 'package:evently_app/ui/common/widgets/dialog_utils.dart';
 import 'package:evently_app/ui/screens/add_event/widget/custom_date_time_widget.dart';
 import 'package:evently_app/ui/screens/home/tabs/widget/category_item.dart';
 import 'package:flutter/widgets.dart';
@@ -201,9 +205,35 @@ class _AddEventScreenState extends State<AddEventScreen> {
     );
   }
 
-  void addEvent() {
+  void addEvent() async {
     if (formKey.currentState?.validate() == true) {
       //todo: add data event to database
+      Event event = Event(
+        title: title,
+        desc: description,
+        image: categoriesList[selectedIndex].imageDark,
+        eventDate: selectedDate!,
+        eventName: categoriesList[selectedIndex].getCategoryName(
+          languageProvider.appLanguage,
+        ),
+        eventTime: selectedTime!.format(context),
+      );
+
+      try {
+        DialogUtils.showLoading(
+          context: context,
+          loadingMessage: 'Add Event Loading...',
+        );
+        var collection = FirebaseUtils.getEventCollection();
+        var doc = collection.doc();
+        event.eventId = doc.id;
+        await doc.set(event);
+        
+      } catch (e) {
+        DialogUtils.showMessage(context: context, message: e.toString());
+      }
+      DialogUtils.hideLoading(context: context);
+      Navigator.pop(context);
     }
   }
 
