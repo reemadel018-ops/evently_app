@@ -29,6 +29,7 @@ class FavoriteTab extends StatelessWidget {
           child: ListView.separated(
             itemBuilder: (context, index) {
               return EventItem(event: Event(
+                id: 1,
                 title: 'title', 
                 desc: 'desc', 
                 image: 'image', 

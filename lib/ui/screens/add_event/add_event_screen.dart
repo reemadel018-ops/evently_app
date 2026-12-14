@@ -209,6 +209,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
     if (formKey.currentState?.validate() == true) {
       //todo: add data event to database
       Event event = Event(
+        id: categoriesList[selectedIndex].id,
         title: title,
         desc: description,
         image: categoriesList[selectedIndex].imageDark,

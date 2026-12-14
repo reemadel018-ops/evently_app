@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class Event {
   static const String collectionName = 'Events';
   String eventId;
+  int id;
   String title;
   String image;
   String desc;
@@ -11,7 +12,8 @@ class Event {
   String eventTime;
 
   Event({
-    this.eventId='',
+    this.eventId = '',
+    required this.id,
     required this.title,
     required this.desc,
     required this.image,
@@ -23,6 +25,7 @@ class Event {
   factory Event.fromJson(Map<String, dynamic> json) {
     return Event(
       eventId: json['eventId'],
+      id: json['id'],
       title: json['title'],
       desc: json['desc'],
       image: json['image'],
@@ -34,7 +37,8 @@ class Event {
 
   Map<String, dynamic> toMap() {
     return {
-      'eventId':eventId,
+      'eventId': eventId,
+      'id': id,
       'title': title,
       'desc': desc,
       'image': image,
