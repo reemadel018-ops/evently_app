@@ -56,13 +56,14 @@ class DefaultFirebaseOptions {
     projectId: 'evently-app-96351',
     storageBucket: 'evently-app-96351.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyB4S_kEFBl7E8jcgJSKPalcsYx-zRKYMdc',
     appId: '1:65208404179:ios:44f02878a85cec2003ac26',
     messagingSenderId: '65208404179',
     projectId: 'evently-app-96351',
     storageBucket: 'evently-app-96351.firebasestorage.app',
+    androidClientId: '65208404179-oolgtnm535e9e1thg5kq5641763bjp0b.apps.googleusercontent.com',
+    iosClientId: '65208404179-fo0l7eh9qtlssvr8dg2pn40obacmqstd.apps.googleusercontent.com',
     iosBundleId: 'com.example.eventlyApp',
   );
 }

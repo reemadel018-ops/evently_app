@@ -2,7 +2,6 @@ import 'package:evently_app/core/utils/app_assets.dart';
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/app_styles.dart';
-import 'package:evently_app/core/utils/app_theme.dart';
 import 'package:evently_app/core/utils/size_utils.dart';
 import 'package:evently_app/firebase_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
@@ -235,7 +234,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   SizedBox(height: height * 0.01),
                   CustomElevatedButton(
                     onPressed: () {
-                      //todo:signup with google
+                      signUpWithGoogle();
                     },
                     backgroundColor: Theme.of(context).highlightColor,
                     borderColor: Theme.of(context).dividerColor,
@@ -300,9 +299,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           },
         );
       } on FirebaseAuthException catch (e) {
+        //todo: hide loading
+        DialogUtils.hideLoading(context: context);
         if (e.code == 'weak-password') {
-          //todo: hide loading
-          DialogUtils.hideLoading(context: context);
           //todo: show message
           DialogUtils.showMessage(
             context: context,
@@ -311,8 +310,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
             posActionName: 'Ok',
           );
         } else if (e.code == 'email-already-in-use') {
-          //todo: hide loading
-          DialogUtils.hideLoading(context: context);
           //todo: show message
           DialogUtils.showMessage(
             context: context,
@@ -321,12 +318,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
             posActionName: 'Ok',
           );
         } else if (e.code == 'network-request-failed') {
-          //todo: hide loading
-          DialogUtils.hideLoading(context: context);
           //todo: show message
           DialogUtils.showMessage(
             context: context,
             message: 'No Internet connection.',
+            title: 'Error',
+            posActionName: 'Ok',
+          );
+        } else {
+          DialogUtils.showMessage(
+            context: context,
+            message: e.message ?? e.code,
             title: 'Error',
             posActionName: 'Ok',
           );
@@ -342,6 +344,49 @@ class _RegisterScreenState extends State<RegisterScreen> {
           posActionName: 'Ok',
         );
       }
+    }
+  }
+
+  void signUpWithGoogle() async {
+    try {
+      DialogUtils.showLoading(context: context, loadingMessage: 'Waiting...');
+      var user = await FirebaseUtils.signInWithGoogle();
+
+      if (user == null) {
+        DialogUtils.hideLoading(context: context);
+        return;
+      }
+
+      Provider.of<UserProvider>(context, listen: false).updateUser(user);
+
+      DialogUtils.hideLoading(context: context);
+      DialogUtils.showMessage(
+        context: context,
+        message: 'Register successfully',
+        title: 'Success',
+        posActionName: 'Ok',
+        onPosAction: () {
+          Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
+        },
+      );
+    } on FirebaseAuthException catch (e) {
+      DialogUtils.hideLoading(context: context);
+      DialogUtils.showMessage(
+        context: context,
+        message: e.code == 'network-request-failed'
+            ? 'No Internet connection.'
+            : (e.message ?? e.code),
+        title: 'Error',
+        posActionName: 'Ok',
+      );
+    } catch (e) {
+      DialogUtils.hideLoading(context: context);
+      DialogUtils.showMessage(
+        context: context,
+        message: e.toString(),
+        title: 'Error',
+        posActionName: 'Ok',
+      );
     }
   }
 }

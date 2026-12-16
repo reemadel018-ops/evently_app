@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/app_styles.dart';
 import 'package:evently_app/core/utils/size_utils.dart';

@@ -1,8 +1,8 @@
-import 'dart:ffi';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app/models/event.dart';
 import 'package:evently_app/models/my_user.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseUtils {
   static CollectionReference<MyUser> getUsersCollection() {
@@ -35,5 +35,48 @@ class FirebaseUtils {
   static Future<MyUser?> getUserFromFireStore(String uId) async {
     var doc = await getUsersCollection().doc(uId).get();
     return doc.data();
+  }
+
+  static bool _googleInitialized = false;
+
+  static Future<MyUser?> signInWithGoogle() async {
+    try {
+      if (!_googleInitialized) {
+        await GoogleSignIn.instance.initialize();
+        _googleInitialized = true;
+      }
+      final googleUser = await GoogleSignIn.instance.authenticate();
+      final googleAuth = googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+
+      final firebaseUser = userCredential.user;
+      if (firebaseUser == null) return null;
+
+      var myUser = await getUserFromFireStore(firebaseUser.uid);
+      if (myUser == null) {
+        myUser = MyUser(
+          id: firebaseUser.uid,
+          name: firebaseUser.displayName ?? '',
+          email: firebaseUser.email ?? '',
+        );
+        await addUserInFireStore(myUser);
+      }
+      return myUser;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        return null;
+      }
+      rethrow;
+    }
+  }
+
+  static Future<void> signOut() async {
+    await GoogleSignIn.instance.signOut();
+    await FirebaseAuth.instance.signOut();
   }
 }
