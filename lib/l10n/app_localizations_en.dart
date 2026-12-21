@@ -207,4 +207,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboarding_description_3 =>
       'Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.';
+
+  @override
+  String get event_details => 'Event Details';
+
+  @override
+  String get edit_event => 'Edit Event';
+
+  @override
+  String get update_event => 'Update Event';
+
+  @override
+  String get delete_event => 'Delete Event';
+
+  @override
+  String get delete_event_message =>
+      'Are you sure you want to delete this event?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get event_updated_successfully => 'Event updated successfully';
 }

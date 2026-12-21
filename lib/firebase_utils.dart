@@ -37,13 +37,26 @@ class FirebaseUtils {
     return doc.data();
   }
 
+  static Stream<DocumentSnapshot<Event>> getEventStream(String eventId) {
+    return getEventCollection().doc(eventId).snapshots();
+  }
+
+  static Future<void> updateEvent(Event event) {
+    return getEventCollection().doc(event.eventId).update(event.toMap());
+  }
+
+  static Future<void> deleteEvent(String eventId) {
+    return getEventCollection().doc(eventId).delete();
+  }
+
   static bool _googleInitialized = false;
 
   static Future<MyUser?> signInWithGoogle() async {
     try {
       if (!_googleInitialized) {
         await GoogleSignIn.instance.initialize(
-          serverClientId: '65208404179-emei2djpppgpuscmscsc7h8duu4h57g7.apps.googleusercontent.com',
+          serverClientId:
+              '65208404179-emei2djpppgpuscmscsc7h8duu4h57g7.apps.googleusercontent.com',
         );
         _googleInitialized = true;
       }

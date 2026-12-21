@@ -18,16 +18,13 @@ import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => AppLanguageProvider()),
         ChangeNotifierProvider(create: (context) => AppThemeProvider()),
         ChangeNotifierProvider(create: (context) => UserProvider()),
-
       ],
       child: EventlyApp(),
     ),
@@ -44,7 +41,7 @@ class EventlyApp extends StatelessWidget {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.loginRouteName,
+      initialRoute: AppRoutes.personalizeRouteName,
       routes: {
         AppRoutes.personalizeRouteName: (context) => PersonalizeScreen(),
         AppRoutes.onboardingRouteName: (context) => OnboardingScreen(),
@@ -52,7 +49,6 @@ class EventlyApp extends StatelessWidget {
         AppRoutes.loginRouteName: (context) => LoginScreen(),
         AppRoutes.registerRouteName: (context) => RegisterScreen(),
         AppRoutes.addEventRouteName: (context) => AddEventScreen(),
-
       },
 
       locale: Locale(languageProvider.appLanguage),

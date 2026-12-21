@@ -208,4 +208,28 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onboarding_description_3 =>
       'اجعل كل حدث لا يُنسى بمشاركة التجربة مع الآخرين. تتيح لك منصتنا دعوة الأصدقاء وإبقاء الجميع على اطلاع والاحتفال باللحظات معًا. التقط الحماس وشاركه مع شبكتك لتعيش أبرز اللحظات من جديد وتحتفظ بالذكريات.';
+
+  @override
+  String get event_details => 'تفاصيل الحدث';
+
+  @override
+  String get edit_event => 'تعديل الحدث';
+
+  @override
+  String get update_event => 'تحديث الحدث';
+
+  @override
+  String get delete_event => 'حذف الحدث';
+
+  @override
+  String get delete_event_message => 'هل أنت متأكد أنك تريد حذف هذا الحدث؟';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get event_updated_successfully => 'تم تحديث الحدث بنجاح';
 }
