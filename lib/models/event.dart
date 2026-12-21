@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Event {
@@ -10,6 +12,7 @@ class Event {
   String eventName;
   DateTime eventDate;
   String eventTime;
+  List<String> usersFav;
 
   Event({
     this.eventId = '',
@@ -20,6 +23,7 @@ class Event {
     required this.eventDate,
     required this.eventName,
     required this.eventTime,
+    this.usersFav = const [],
   });
 
   factory Event.fromJson(Map<String, dynamic> json) {
@@ -32,6 +36,11 @@ class Event {
       eventDate: (json['eventDate'] as Timestamp).toDate(),
       eventName: json['eventName'],
       eventTime: json['eventTime'],
+      usersFav:
+          (json['usersFav']?.map<String>((e) {
+            return e.toString();
+          }).toList()) ??
+          [],
     );
   }
 
@@ -45,6 +54,7 @@ class Event {
       'eventDate': eventDate,
       'eventName': eventName,
       'eventTime': eventTime,
+      'usersFav': usersFav,
     };
   }
 }

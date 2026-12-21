@@ -42,7 +42,9 @@ class FirebaseUtils {
   static Future<MyUser?> signInWithGoogle() async {
     try {
       if (!_googleInitialized) {
-        await GoogleSignIn.instance.initialize();
+        await GoogleSignIn.instance.initialize(
+          serverClientId: '65208404179-emei2djpppgpuscmscsc7h8duu4h57g7.apps.googleusercontent.com',
+        );
         _googleInitialized = true;
       }
       final googleUser = await GoogleSignIn.instance.authenticate();

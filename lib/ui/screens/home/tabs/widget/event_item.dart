@@ -1,7 +1,9 @@
 import 'package:evently_app/core/utils/app_assets.dart';
 import 'package:evently_app/core/utils/size_utils.dart';
+import 'package:evently_app/firebase_utils.dart';
 import 'package:evently_app/models/event.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,20 +11,23 @@ import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
   Event event;
-  EventItem({super.key,required this.event});
+  EventItem({super.key, required this.event});
+  late UserProvider userProvider;
 
   @override
   Widget build(BuildContext context) {
     var width = context.width;
     var height = context.height;
     AppThemeProvider themeProvider = Provider.of<AppThemeProvider>(context);
+    userProvider = Provider.of<UserProvider>(context);
+    bool isFav = event.usersFav.contains(userProvider.currentUser!.id);
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Theme.of(context).dividerColor, width: 2),
         image: DecorationImage(
           image: AssetImage(
-            event.image
+            event.image,
             // themeProvider.isDarkMode()
             //     ? AppAssets.birthdayDarkImage
             //     : AppAssets.birthdayLightImage,
@@ -73,16 +78,17 @@ class EventItem extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  event.title,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+              
+                Expanded(
+                  child: Text(event.title, style: Theme.of(context).textTheme.bodySmall),),
+                  Text(event.usersFav.length.toString()),
                 IconButton(
                   onPressed: () {
                     //todo:add to favorite
+                    toggleFav(event);
                   },
                   icon: Icon(
-                    Icons.favorite_border_outlined,
+                    isFav?Icons.favorite : Icons.favorite_border_outlined,
                     color: Theme.of(context).primaryColor,
                     size: 25,
                   ),
@@ -93,5 +99,16 @@ class EventItem extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void toggleFav(Event event) async {
+    var collection = FirebaseUtils.getEventCollection();
+    String userId = userProvider.currentUser!.id;
+    if (event.usersFav.contains(userId)) {
+      event.usersFav.remove(userId);
+    } else {
+      event.usersFav.add(userId);
+    }
+    await collection.doc(event.eventId).update(event.toMap());
   }
 }
