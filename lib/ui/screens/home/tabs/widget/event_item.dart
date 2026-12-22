@@ -1,6 +1,8 @@
 import 'package:evently_app/core/utils/size_utils.dart';
 import 'package:evently_app/firebase_utils.dart';
+import 'package:evently_app/models/category.dart';
 import 'package:evently_app/models/event.dart';
+import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/ui/screens/event_details/event_details_screen.dart';
 import 'package:flutter/widgets.dart';
@@ -17,8 +19,15 @@ class EventItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var width = context.width;
     var height = context.height;
+    AppThemeProvider themeProvider = Provider.of<AppThemeProvider>(context);
     userProvider = Provider.of<UserProvider>(context);
     bool isFav = event.usersFav.contains(userProvider.currentUser!.id);
+
+    final category = Category.getAllCategories().firstWhere(
+      (c) => c.id == event.id,
+      orElse: () => Category.getCategories().first,
+    );
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -32,7 +41,11 @@ class EventItem extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Theme.of(context).dividerColor, width: 2),
-          image: DecorationImage(image: AssetImage(event.image)),
+          image: DecorationImage(
+            image: AssetImage(
+              category.getCategoryImage(themeProvider.isDarkMode()),
+            ),
+          ),
         ),
         height: height * 0.25,
         child: Column(
